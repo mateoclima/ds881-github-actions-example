@@ -1,0 +1,32 @@
+# 1. Nome visível na aba "Actions" do repositório
+name: Correcao
+
+# 2. Definição dos Gatilhos (Events)
+on:
+  pull_request:
+    branches: [main] 
+    types: [opened, synchronize, reopened] # Activity types
+
+# 3. Definição dos Trabalhos (Jobs)
+jobs:
+  build-and-test:
+    # 4. Definição do Executor (Runner)
+    runs-on: ubuntu-latest
+
+    # 5. Sequência de Passos (Steps)
+    steps:
+      - name: Baixar o código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar ambiente Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: |
+          pip install -U pip
+          pip install -r requirements.txt
+
+      - name: Executar testes unitários
+        run: pytest
